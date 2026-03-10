@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>UOW Bangladesh Information Day</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+          rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+          rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#002147",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1823",
+                        "surface": "#ffffff",
+                        "surface-variant": "#e2e8f0",
+                        "on-surface": "#0f172a",
+                        "on-surface-variant": "#475569",
+                        "outline": "#cbd5e1"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .accordion-content {
+            display: none;
+        }
+
+        .accordion-item.active .accordion-content {
+            display: block;
+        }
+
+        .accordion-item.active .expand-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background-light font-display text-on-surface antialiased">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden @container">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-50 flex items-center justify-between bg-surface px-4 py-3 shadow-sm md:px-6">
+        <div class="flex items-center gap-2">
+            <img src="az-university-of-wollongong-australia-uow-logo.png" alt="UOW Logo" class="h-10 w-auto">
+            <span class="text-xl font-bold tracking-tight text-primary" style="color: #002147">University of Wollongong </span>
+        </div>
+
+    </header>
+    <!-- Hero Section -->
+    <main class="flex-1">
+        <section class="relative w-full @[480px]:px-4 @[480px]:pt-4">
+
+            <div class="flex min-h-[500px] flex-col items-center justify-center gap-6
+    bg-cover bg-center bg-no-repeat px-4 py-20
+    @[480px]:rounded-2xl @[480px]:px-10 @[480px]:py-24"
+
+                 style='background-image: linear-gradient(to bottom, rgba(0, 33, 71, 0.2), rgba(0, 33, 71, 0.9)), url("Gemini_Generated_Image_g2lt4qg2lt4qg2lt.png");'>
+
+                <!-- Content -->
+                <div class="flex flex-col items-center gap-4 text-center max-w-3xl">
+
+                    <!-- Date Badge -->
+                    <div class="inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-sm">
+                        <span class="material-symbols-outlined text-sm">event</span>
+                        October 29, 2026
+                    </div>
+
+                    <!-- Title -->
+                    <h1 class="text-4xl font-black leading-tight tracking-[-0.033em] text-white md:text-5xl lg:text-6xl">
+                        UOW Bangladesh Information Day
+                    </h1>
+
+                    <!-- Subtitle -->
+                    <p class="text-base leading-relaxed text-blue-100 md:text-lg max-w-2xl">
+                        Meet representatives from the University of Wollongong right here in Dhaka.
+                        Discover your path to a world-class Australian degree.
+                    </p>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="mt-4 flex flex-wrap justify-center gap-4">
+
+                    <button class="flex h-12 items-center justify-center rounded-lg bg-white px-8 text-base font-bold text-primary shadow-lg transition-transform hover:scale-105">
+                        Register Now
+                    </button>
+
+                    <button class="flex h-12 items-center justify-center rounded-lg border-2 border-white/30 bg-white/10 px-6 text-base font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20">
+                        Learn More
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- Countdown Timer -->
+        <section class="mx-auto max-w-4xl px-4 py-8 md:px-6">
+            <h3 class="mb-6 text-center text-sm font-bold uppercase tracking-wider text-on-surface-variant" style="color: #002147">Event Starts In</h3>
+            <div class="flex gap-4 sm:gap-6">
+
+                <div class="flex flex-1 flex-col items-center gap-2">
+                    <div class="flex h-16 w-full items-center justify-center rounded-xl bg-surface shadow-sm border border-outline/50 sm:h-20">
+                        <span id="days" class="text-2xl font-black tracking-tight text-primary sm:text-3xl" style="color: #002147">00</span>
+                    </div>
+                    <span class="text-xs font-medium uppercase text-on-surface-variant sm:text-sm" style="color: #002147">Days</span>
+                </div>
+
+                <div class="flex flex-1 flex-col items-center gap-2">
+                    <div class="flex h-16 w-full items-center justify-center rounded-xl bg-surface shadow-sm border border-outline/50 sm:h-20">
+                        <span id="hours" class="text-2xl font-black tracking-tight text-primary sm:text-3xl" style="color: #002147">00</span>
+                    </div>
+                    <span class="text-xs font-medium uppercase text-on-surface-variant sm:text-sm" style="color: #002147">Hours</span>
+                </div>
+
+                <div class="flex flex-1 flex-col items-center gap-2">
+                    <div class="flex h-16 w-full items-center justify-center rounded-xl bg-surface shadow-sm border border-outline/50 sm:h-20">
+                        <span id="minutes" class="text-2xl font-black tracking-tight text-primary sm:text-3xl" style="color: #002147">00</span>
+                    </div>
+                    <span class="text-xs font-medium uppercase text-on-surface-variant sm:text-sm" style="color: #002147">Mins</span>
+                </div>
+
+                <div class="flex flex-1 flex-col items-center gap-2">
+                    <div class="flex h-16 w-full items-center justify-center rounded-xl bg-surface shadow-sm border border-outline/50 sm:h-20">
+                        <span id="seconds" class="text-2xl font-black tracking-tight text-primary sm:text-3xl">00</span>
+                    </div>
+                    <span class="text-xs font-medium uppercase text-on-surface-variant sm:text-sm">Secs</span>
+                </div>
+
+            </div>
+        </section>
+        <!-- Event Details Cards -->
+        <section class="mx-auto max-w-4xl px-4 pb-12 md:px-6">
+            <div class="flex flex-col gap-3 rounded-2xl bg-surface p-2 shadow-sm border border-outline/50">
+                <div class="flex items-center justify-between rounded-xl bg-surface-variant/30 px-4 py-4 transition-colors hover:bg-surface-variant/50">
+                    <div class="flex items-center gap-4">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                            <span class="material-symbols-outlined">event</span>
+                        </div>
+                        <p class="text-base font-medium text-on-surface">Date: October 29, 2026</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between rounded-xl bg-surface-variant/30 px-4 py-4 transition-colors hover:bg-surface-variant/50">
+                    <div class="flex items-center gap-4">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                            <span class="material-symbols-outlined">schedule</span>
+                        </div>
+                        <p class="text-base font-medium text-on-surface">Time: 10:00 AM - 4:00 PM</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between rounded-xl bg-surface-variant/30 px-4 py-4 transition-colors hover:bg-surface-variant/50 cursor-pointer">
+                    <div class="flex items-center gap-4">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                            <span class="material-symbols-outlined">location_on</span>
+                        </div>
+                        <p class="text-base font-medium text-on-surface">Venue: Crowne Plaza, Dhaka</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between rounded-xl bg-surface-variant/30 px-4 py-4 transition-colors hover:bg-surface-variant/50">
+                    <div class="flex items-center gap-4">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                            <span class="material-symbols-outlined">confirmation_number</span>
+                        </div>
+                        <p class="text-base font-medium text-on-surface">Admission: Free (Registration Required)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-surface pt-12 md:pt-16">
+            <div class="mx-auto max-w-4xl px-4 md:px-6">
+                <div class="mx-auto mb-12">
+                    <h2 class="mb-8 text-2xl font-bold tracking-tight text-on-surface md:text-3xl" style="color: #002147">
+                        About the Event
+                    </h2>
+
+                    <p class="text-slate-600 text-lg">
+                        Get comprehensive insights into your future studies and career pathways with one-on-one expert guidance.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                    <!-- Card 1 -->
+                    <div class="group rounded-2xl border border-outline/50 bg-background-light p-6 transition-all hover:border-primary/50 hover:shadow-md">
+                        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform group-hover:scale-110">
+                            <span class="material-symbols-outlined text-2xl">groups</span>
+                        </div>
+                        <h4 class="mb-2 text-lg font-bold text-on-surface">Meet Representatives</h4>
+                        <p class="text-sm leading-relaxed text-on-surface-variant">
+                            Direct interaction with UOW faculty and international staff to answer all your queries.
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="group rounded-2xl border border-outline/50 bg-background-light p-6 transition-all hover:border-primary/50 hover:shadow-md">
+                        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform group-hover:scale-110">
+                            <span class="material-symbols-outlined text-2xl">psychology</span>
+                        </div>
+                        <h4 class="mb-2 text-lg font-bold text-on-surface">Personalized Counseling</h4>
+                        <p class="text-sm leading-relaxed text-on-surface-variant">
+                            One-on-one sessions to map your academic background to the right program.
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="group rounded-2xl border border-outline/50 bg-background-light p-6 transition-all hover:border-primary/50 hover:shadow-md">
+                        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform group-hover:scale-110">
+                            <span class="material-symbols-outlined text-2xl">payments</span>
+                        </div>
+                        <h4 class="mb-2 text-lg font-bold text-on-surface">Scholarship Info</h4>
+                        <p class="text-sm leading-relaxed text-on-surface-variant">
+                            Detailed breakdown of available grants, eligibility, and application processes.
+                        </p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="group rounded-2xl border border-outline/50 bg-background-light p-6 transition-all hover:border-primary/50 hover:shadow-md">
+                        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform group-hover:scale-110">
+                            <span class="material-symbols-outlined text-2xl">verified_user</span>
+                        </div>
+                        <h4 class="mb-2 text-lg font-bold text-on-surface">Admissions Support</h4>
+                        <p class="text-sm leading-relaxed text-on-surface-variant">
+                            End-to-end guidance on visa requirements, entry criteria, and documentation.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Why Choose UOW -->
+        <section class="bg-surface pt-12 md:py-16">
+            <div class="mx-auto max-w-4xl px-4 md:px-6">
+                <h2 class="mb-8 text-2xl font-bold tracking-tight text-on-surface md:text-3xl" style="color: #002147">Why Choose UOW?</h2>
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="group rounded-2xl border border-outline/50 bg-background-light p-6 transition-all hover:border-primary/50 hover:shadow-md">
+                        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform group-hover:scale-110">
+                            <span class="material-symbols-outlined text-2xl">workspace_premium</span>
+                        </div>
+                        <h4 class="mb-2 text-lg font-bold text-on-surface">Top 1% Globally</h4>
+                        <p class="text-sm leading-relaxed text-on-surface-variant">Consistently ranked among the world's
+                            best universities for teaching and research excellence.</p>
+                    </div>
+                    <div class="group rounded-2xl border border-outline/50 bg-background-light p-6 transition-all hover:border-primary/50 hover:shadow-md">
+                        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform group-hover:scale-110">
+                            <span class="material-symbols-outlined text-2xl">work</span>
+                        </div>
+                        <h4 class="mb-2 text-lg font-bold text-on-surface">Career Ready</h4>
+                        <p class="text-sm leading-relaxed text-on-surface-variant">Outstanding graduate employability
+                            rates with strong industry connections and practical learning.</p>
+                    </div>
+                    <div class="group rounded-2xl border border-outline/50 bg-background-light p-6 transition-all hover:border-primary/50 hover:shadow-md sm:col-span-2 lg:col-span-1">
+                        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform group-hover:scale-110">
+                            <span class="material-symbols-outlined text-2xl">public</span>
+                        </div>
+                        <h4 class="mb-2 text-lg font-bold text-on-surface">Global Network</h4>
+                        <p class="text-sm leading-relaxed text-on-surface-variant">Join a diverse community with
+                            campuses in Australia, Dubai, Malaysia, and Hong Kong.</p>
+                    </div>
+                </div>
+                <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
+                    <button class="flex h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-bold text-white shadow-sm transition-opacity hover:opacity-90">
+                        <span class="material-symbols-outlined text-[20px]">support_agent</span>
+                        Contact a Counselor
+                    </button>
+                    <button id="openTourModal" class="flex h-12 items-center justify-center gap-2 rounded-lg border border-outline bg-surface px-6 text-sm font-bold text-primary shadow-sm transition-colors hover:bg-surface-variant/50">
+                        <span class="material-symbols-outlined text-[20px]">360</span>
+                        Campus Virtual Tour
+                    </button>
+                </div>
+                <div class="mt-16">
+                    <h3 class="mb-8 text-center text-xl font-bold tracking-tight text-on-surface md:text-2xl" style="color: #002147">Meet Our Experts</h3>
+                    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        <div class="group flex flex-col items-center rounded-2xl border border-outline/50 bg-background-light p-6 text-center transition-all hover:border-primary/50 hover:shadow-lg">
+                            <div class="mb-4 h-24 w-24 overflow-hidden rounded-full border-4 border-white shadow-sm transition-transform group-hover:scale-105">
+                                <img alt="Sarah Jenkins" class="h-full w-full object-cover"
+                                     onerror="this.src='https://ui-avatars.com/api/?name=Sarah+Jenkins&amp;background=002147&amp;color=fff'"
+                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt8S8Wv6pD297m7mIe7G9n3yKz6Tz-J6H_L6o6_r6Tz-J6H_L6o6_r6Tz-J6H_L6o6_r"/>
+                            </div>
+                            <h4 class="text-lg font-bold text-on-surface">Sarah Jenkins</h4>
+                            <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">Senior
+                                Admissions Counselor</p>
+                            <p class="text-sm leading-relaxed text-on-surface-variant">Helping students navigate their
+                                journey to UOW for over 8 years.</p>
+                        </div>
+                        <div class="group flex flex-col items-center rounded-2xl border border-outline/50 bg-background-light p-6 text-center transition-all hover:border-primary/50 hover:shadow-lg">
+                            <div class="mb-4 h-24 w-24 overflow-hidden rounded-full border-4 border-white shadow-sm transition-transform group-hover:scale-105">
+                                <img alt="Michael Chen" class="h-full w-full object-cover"
+                                     onerror="this.src='https://ui-avatars.com/api/?name=Michael+Chen&amp;background=002147&amp;color=fff'"
+                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt8S8Wv6pD297m7mIe7G9n3yKz6Tz-J6H_L6o6_r6Tz-J6H_L6o6_r6Tz-J6H_L6o6_r"/>
+                            </div>
+                            <h4 class="text-lg font-bold text-on-surface">Michael Chen</h4>
+                            <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">International
+                                Recruitment</p>
+                            <p class="text-sm leading-relaxed text-on-surface-variant">Expert in international
+                                qualifications and scholarship opportunities.</p>
+                        </div>
+                        <div class="group flex flex-col items-center rounded-2xl border border-outline/50 bg-background-light p-6 text-center transition-all hover:border-primary/50 hover:shadow-lg">
+                            <div class="mb-4 h-24 w-24 overflow-hidden rounded-full border-4 border-white shadow-sm transition-transform group-hover:scale-105">
+                                <img alt="Priya Sharma" class="h-full w-full object-cover"
+                                     onerror="this.src='https://ui-avatars.com/api/?name=Priya+Sharma&amp;background=002147&amp;color=fff'"
+                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt8S8Wv6pD297m7mIe7G9n3yKz6Tz-J6H_L6o6_r6Tz-J6H_L6o6_r6Tz-J6H_L6o6_r"/>
+                            </div>
+                            <h4 class="text-lg font-bold text-on-surface">Priya Sharma</h4>
+                            <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">Student Support
+                                Lead</p>
+                            <p class="text-sm leading-relaxed text-on-surface-variant">Dedicated to ensuring a smooth
+                                transition for our South Asian students.</p>
+                        </div>
+                        <div class="group flex flex-col items-center rounded-2xl border border-outline/50 bg-background-light p-6 text-center transition-all hover:border-primary/50 hover:shadow-lg">
+                            <div class="mb-4 h-24 w-24 overflow-hidden rounded-full border-4 border-white shadow-sm transition-transform group-hover:scale-105">
+                                <img alt="David Wilson" class="h-full w-full object-cover"
+                                     onerror="this.src='https://ui-avatars.com/api/?name=David+Wilson&amp;background=002147&amp;color=fff'"
+                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt8S8Wv6pD297m7mIe7G9n3yKz6Tz-J6H_L6o6_r6Tz-J6H_L6o6_r6Tz-J6H_L6o6_r"/>
+                            </div>
+                            <h4 class="text-lg font-bold text-on-surface">David Wilson</h4>
+                            <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">Career Pathways
+                                Advisor</p>
+                            <p class="text-sm leading-relaxed text-on-surface-variant">Connecting UOW programs to global
+                                career and industry prospects.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Study Programs Accordion -->
+        <section class="mx-auto max-w-4xl px-4 py-12 md:px-6">
+            <h2 class="mb-8 text-2xl font-bold tracking-tight text-on-surface md:text-3xl" style="color: #002147">Popular Study Areas</h2>
+            <div class="flex flex-col gap-3">
+                <div class="accordion-item rounded-xl border border-outline/50 bg-surface shadow-sm active">
+                    <button class="flex w-full items-center justify-between p-5 text-left transition-colors hover:bg-surface-variant/30"
+                            onclick="this.parentElement.classList.toggle('active')">
+                        <div class="flex items-center gap-4">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                                <span class="material-symbols-outlined">computer</span>
+                            </div>
+                            <span class="text-lg font-semibold text-on-surface">Computer Science &amp; IT</span>
+                        </div>
+                        <span class="material-symbols-outlined expand-icon text-on-surface-variant transition-transform duration-300">expand_more</span>
+                    </button>
+                    <div class="accordion-content border-t border-outline/50 p-5 pt-4">
+                        <p class="text-sm text-on-surface-variant leading-relaxed mb-4">Explore our ACS accredited
+                            programs designed with industry partners to give you practical skills in AI, Cyber Security,
+                            and Software Engineering.</p>
+                        <ul class="grid gap-2 sm:grid-cols-2">
+                            <li class="flex items-center gap-2 text-sm text-on-surface"><span
+                                    class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                                Bachelor of Computer Science
+                            </li>
+                            <li class="flex items-center gap-2 text-sm text-on-surface"><span
+                                    class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                                Master of IT
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item rounded-xl border border-outline/50 bg-surface shadow-sm">
+                    <button class="flex w-full items-center justify-between p-5 text-left transition-colors hover:bg-surface-variant/30"
+                            onclick="this.parentElement.classList.toggle('active')">
+                        <div class="flex items-center gap-4">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                                <span class="material-symbols-outlined">engineering</span>
+                            </div>
+                            <span class="text-lg font-semibold text-on-surface">Engineering</span>
+                        </div>
+                        <span class="material-symbols-outlined expand-icon text-on-surface-variant transition-transform duration-300">expand_more</span>
+                    </button>
+                    <div class="accordion-content border-t border-outline/50 p-5 pt-4">
+                        <p class="text-sm text-on-surface-variant leading-relaxed mb-4">Join a faculty ranked in the top
+                            100 globally for Engineering. Access state-of-the-art facilities and hands-on practical
+                            experience.</p>
+                        <ul class="grid gap-2 sm:grid-cols-2">
+                            <li class="flex items-center gap-2 text-sm text-on-surface"><span
+                                    class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                                Bachelor of Engineering (Honours)
+                            </li>
+                            <li class="flex items-center gap-2 text-sm text-on-surface"><span
+                                    class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                                Master of Engineering
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item rounded-xl border border-outline/50 bg-surface shadow-sm">
+                    <button class="flex w-full items-center justify-between p-5 text-left transition-colors hover:bg-surface-variant/30"
+                            onclick="this.parentElement.classList.toggle('active')">
+                        <div class="flex items-center gap-4">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                                <span class="material-symbols-outlined">trending_up</span>
+                            </div>
+                            <span class="text-lg font-semibold text-on-surface">Business &amp; Commerce</span>
+                        </div>
+                        <span class="material-symbols-outlined expand-icon text-on-surface-variant transition-transform duration-300">expand_more</span>
+                    </button>
+                    <div class="accordion-content border-t border-outline/50 p-5 pt-4">
+                        <p class="text-sm text-on-surface-variant leading-relaxed mb-4">AACSB accredited business school
+                            offering degrees focused on responsible leadership and sustainable business practices.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Pfec -->
+        <section class="bg-surface pt-8 pb-8">
+            <div class="mx-auto max-w-4xl px-4 md:px-6 text-center">
+
+                <!-- Label -->
+                <p class="text-xs tracking-[0.3em] font-semibold text-accent-gold mb-4" style="color: #002147">
+                    ORGANIZED BY
+                </p>
+
+                <!-- Logo -->
+                <div class="flex justify-center mb-6">
+                    <img src="./BD-Logo-2.png"
+                            alt="PFEC Global"
+                            class="h-14 md:h-16 object-contain"
+                    >
+                </div>
+
+                <!-- Tagline -->
+                <p class="text-sm font-medium text-primary mb-8">
+                    Study Abroad | Visa
+                </p>
+
+                <!-- Stats -->
+                <div class="flex flex-wrap justify-center gap-6 md:gap-10 text-sm text-on-surface-variant">
+
+                    <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-accent-gold text-[20px]">
+          schedule
+        </span>
+                        <span>18+ Years Experience</span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-accent-gold text-[20px]">
+          public
+        </span>
+                        <span>12 Offices Worldwide</span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-accent-gold text-[20px]">
+          handshake
+        </span>
+                        <span>550+ University Partners</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="mx-auto max-w-4xl px-4 py-12 md:px-6">
+            <div class="mx-auto max-w-4xl px-4 md:px-6">
+                <h2 class="mb-6 text-2xl font-bold tracking-tight text-on-surface md:text-3xl" style="color: #002147">Venue Location</h2>
+                <div class="overflow-hidden rounded-2xl border border-outline/50 shadow-sm">
+                    <div class="h-[300px] w-full bg-surface-variant md:h-[400px]"
+                         data-alt="Map showing location of Crowne Plaza, Dhaka" data-location="Dhaka"
+                         style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDaQb_PbLMNpmXWbZxF1GobuvDb6j7hJo0fBSKp_NCy7EQJGG3m9JwoMmRIMezOjbIQ0P-HEontLspTKWMSbPnBDjfhi4tfrW0F-uxZFgkybDzbaxb1eC190_2Z72EA80gxJzbtXgPdwZEXwU0NIiWgv9mX45JUE64hcIZMd5aEZsknxupQ_Ey_6vJLgt0Gg-0hO1rkMUzyR41WPOw65pHTZOTx7dbwFh91nGAPvwqOATHLkDnp4Mg1oiw_lU-Rl1ntrmMUMwIsDmg'); background-size: cover; background-position: center;">
+                    </div>
+                    <div class="bg-surface p-4 flex items-center justify-between border-t border-outline/50">
+                        <div>
+                            <h4 class="font-bold text-on-surface">Crowne Plaza Dhaka Gulshan</h4>
+                            <p class="text-sm text-on-surface-variant">6/A North Avenue, Commercial Area, Gulshan 2,
+                                Dhaka</p>
+                        </div>
+                        <button class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+                            <span class="material-symbols-outlined">directions</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-background-dark py-8 text-white mt-auto">
+        <div class="mx-auto max-w-4xl px-4 md:px-6 text-center">
+            <div class="mb-4 flex items-center justify-center gap-2 text-white/80">
+                <img src="az-university-of-wollongong-australia-uow-logo.png" alt="UOW Logo" class="h-10 w-auto">
+                <span class="text-xl font-bold">University of Wollongong</span>
+            </div>
+            <p class="text-sm text-white/60 mb-6">CRICOS Provider No: 00102E | TEQSA Provider ID: PRV12062</p>
+            <div class="flex justify-center gap-6 text-sm text-white/80">
+                <a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+                <a class="hover:text-white transition-colors" href="#">Terms of Use</a>
+                <a class="hover:text-white transition-colors" href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+        <div id="tourModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+
+            <div class="relative w-[90%] max-w-4xl">
+
+                <!-- Close Button -->
+                <button id="closeTourModal" class="absolute -top-10 right-0 text-white text-3xl">
+                    &times;
+                </button>
+
+                <!-- Video -->
+                <div class="rounded-xl overflow-hidden shadow-2xl">
+                    <iframe id="tourVideo"
+                            class="w-full h-[500px]"
+                            src=""
+                            allow="autoplay; fullscreen"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+
+            </div>
+
+        </div>
+</div>
+
+<script>
+    const eventDate = new Date("October 29, 2026 14:00:00").getTime();
+
+    const timer = setInterval(function () {
+
+        const now = new Date().getTime();
+        const distance = eventDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = days;
+        document.getElementById("hours").innerText = hours;
+        document.getElementById("minutes").innerText = minutes;
+        document.getElementById("seconds").innerText = seconds;
+
+        if (distance < 0) {
+            clearInterval(timer);
+            document.getElementById("days").innerText = "00";
+            document.getElementById("hours").innerText = "00";
+            document.getElementById("minutes").innerText = "00";
+            document.getElementById("seconds").innerText = "00";
+        }
+
+    }, 1000);
+</script>
+    <script>
+        const openTour = document.getElementById("openTourModal");
+        const tourModal = document.getElementById("tourModal");
+        const closeTour = document.getElementById("closeTourModal");
+        const tourVideo = document.getElementById("tourVideo");
+
+        openTour.onclick = () => {
+            tourModal.classList.remove("opacity-0","pointer-events-none");
+            tourModal.classList.add("opacity-100");
+
+            tourVideo.src = "https://www.youtube.com/embed/YOUR_VIDEO_ID?autoplay=1";
+        };
+
+        closeTour.onclick = () => {
+            tourModal.classList.add("opacity-0","pointer-events-none");
+            tourModal.classList.remove("opacity-100");
+
+            tourVideo.src = "";
+        };
+
+        tourModal.onclick = (e) => {
+            if(e.target === tourModal){
+                tourModal.classList.add("opacity-0","pointer-events-none");
+                tourModal.classList.remove("opacity-100");
+                tourVideo.src = "";
+            }
+        };
+    </script>
+</body>
+</html>
